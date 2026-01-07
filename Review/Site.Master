@@ -1,0 +1,413 @@
+﻿<<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Review.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server" /></title>
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+       
+        .header {
+            background: #64100f;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 25px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 100px; 
+            display: flex;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+
+        }
+        
+        /* Logo */
+        .logo-container {
+            flex: 0 0 auto;
+        }
+        
+        .logo {
+            height: 150px;
+            width: auto;
+        }
+        
+        /* Navigation */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: #ffb835;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffb835;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Cart Icon */
+        .cart-container {
+            position: relative;
+        }
+        
+        .cart-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .cart-link:hover {
+            background: #f8f9fa;
+            color: #ffb835;
+        }
+        
+        .cart-icon {
+            font-size: 20px;
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ffb835;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        
+        .main-content {
+            flex: 1;
+            padding: 20px 0 40px;
+        }
+        
+     
+        .footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 30px 0 20px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .footer-link {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: #ff6b35;
+        }
+        
+        .footer-info {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 14px;
+            color: #999;
+            width: 100%;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 30px;
+                transition: left 0.3s;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-link {
+                display: block;
+                padding: 15px;
+                font-size: 18px;
+            }
+            
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+    
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        
+        
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+
+                    <div class="logo-container">
+                        <asp:HyperLink ID="lnkHomeLogo" runat="server" NavigateUrl="~/Default.aspx">
+                            <img src="Images/logo.png" alt="FlipBurger" class="logo" />
+                        </asp:HyperLink>
+                    </div>
+                    
+                    <button type="button" class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                  
+                    <nav>
+                        <ul class="nav-menu" id="navMenu">
+                            <li class="nav-item">
+                                <asp:HyperLink ID="lnkHome" runat="server" 
+                                    NavigateUrl="~/Default.aspx" 
+                                    CssClass="nav-link"
+                                    Text="Home">
+                                </asp:HyperLink>
+                            </li>
+                            <li class="nav-item">
+                                <asp:HyperLink ID="lnkMenu" runat="server" 
+                                    NavigateUrl="~/Menu.aspx" 
+                                    CssClass="nav-link"
+                                    Text="Menu">
+                                </asp:HyperLink>
+                            </li>
+                            <li class="nav-item">
+                                <asp:HyperLink ID="lnkReview" runat="server" 
+                                    NavigateUrl="~/Review.aspx" 
+                                    CssClass="nav-link"
+                                    Text="Review">
+                                </asp:HyperLink>
+                            </li>
+                       
+                            <li class="nav-item">
+                                 <asp:HyperLink ID="lnkProfile" runat="server" 
+                                    NavigateUrl="~/Profile.aspx" 
+                                    CssClass="nav-link"
+                                    Text="Profile">
+                                </asp:HyperLink>
+                            </li>
+                            <li>
+                                  <a href="Cart.aspx" class="nav-link">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    Cart <span id="cartCount" class="badge">0</span>
+                                  </a>
+                            </li>
+                        </ul>
+                    </nav>
+                    
+                    
+                    </div>
+                </div>
+        </header>
+
+        <main class="main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                 
+                 
+                    <div class="footer-info">
+                        <p>&copy; <%= DateTime.Now.Year %> FlipBurger. All rights reserved.</p>
+                        <p>123 Burger Street, Food City | (123) 456-7890 | info@flipburger.com</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </form>
+    
+   
+    <script>
+        
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function () {
+                navMenu.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+
+        document.addEventListener('click', function (event) {
+            if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                navMenu.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Update cart count from localStorage
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('flipburger_cart')) || [];
+            const cartCount = document.getElementById('cartCount');
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+            }
+        }
+
+        
+        function highlightActiveNav() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && href.includes(currentPage)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function () {
+            updateCartCount();
+            highlightActiveNav();
+        });
+    </script>
+    
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server" />
+</body>
+</html>
